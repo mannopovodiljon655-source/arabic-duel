@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>Arabic Duel — arab tili o‘yini (A0, A1)</title>
+<meta name="description" content="Arabic Duel: ikki kishilik arab tili viktorina o‘yini. A0 va A1 so‘zlari, 25 ta savol, 5 soniyalik taymer. O‘zbek tilida.">
+<style>
+:root{--black:#050807;--green:#0b3d2e;--green2:#105a42;--deep:#07241b;--gold:#b8912f;--gold2:#e2c468;--text:#f1e6c4;--muted:#a9a27f;--red:#8c2f2a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 50% 0,#0f4a36 0,#07241b 35%,var(--black) 75%) fixed var(--black);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+.app{max-width:640px;margin:auto;padding:16px 14px 30px}
+.hidden{display:none!important}
+.logo{text-align:center;font-weight:900;letter-spacing:4px;font-size:clamp(21px,6vw,30px);color:var(--gold2);margin:4px 0 16px}
+.logo small{display:block;letter-spacing:0;font-size:17px;color:var(--muted);font-weight:600}
+.panel{background:linear-gradient(160deg,#0d3527,#07150f);border:1px solid #b8912f80;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px #0009,inset 0 0 0 4px #0006}
+.hero{text-align:center;padding:24px 16px}
+.medal{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:52px;background:var(--black);border:3px solid var(--gold);box-shadow:0 0 30px #b8912f66}
+h1{margin:0 0 6px;font-size:clamp(26px,7vw,36px);color:var(--gold2)}h2{margin:0 0 12px;font-size:18px;color:var(--gold2)}
+p{line-height:1.5}.muted{color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--muted);font-weight:700}
+input{width:100%;margin-top:6px;padding:13px;border-radius:13px;background:var(--black);border:1px solid #b8912f66;outline:none}input:focus{border-color:var(--gold2)}
+.levels{display:grid;gap:9px}
+.level{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:14px;border-radius:14px;background:var(--black);border:1px solid #b8912f4d;font-weight:800}
+.level small{color:var(--muted);font-weight:600}.level.active{background:var(--green2);border-color:var(--gold2);box-shadow:0 0 0 2px #e2c46855}
+.btn{width:100%;margin-top:14px;padding:16px;border-radius:15px;font-weight:900;letter-spacing:.5px}
+.gold{background:linear-gradient(180deg,#d5b450,#94701d);color:#100c02;box-shadow:0 5px 0 #4d3a0d}.gold:active{transform:translateY(3px);box-shadow:none}
+.line{background:transparent;border:1px solid #b8912f80;color:var(--gold2)}
+.scores{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:12px}
+.score{padding:10px;border-radius:16px;background:var(--black);border:1px solid #b8912f40;transition:.2s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score b{display:block;font-size:30px;color:var(--gold2)}.score.on{background:var(--green);border-color:var(--gold2);box-shadow:0 0 18px #b8912f66}
+.vs{font-weight:900;color:var(--gold)}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:800}
+.bar{height:7px;background:var(--black);border-radius:9px;overflow:hidden;margin:9px 0}.bar div{height:100%;width:0;background:linear-gradient(90deg,#105a42,#e2c468)}
+.timer{width:76px;height:76px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold2) var(--p,100%),#000 0)}
+.timer span{width:62px;height:62px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-size:28px;font-weight:900}
+.timer.low{background:conic-gradient(#d4574c var(--p,100%),#000 0)}.timer.low span{color:#ff8c80}
+.q{font-size:clamp(34px,10vw,48px);text-align:center;font-weight:800;line-height:1.7;margin:6px 0;font-family:"Amiri","Noto Naskh Arabic",serif}
+.hint{text-align:center;color:var(--muted);margin-bottom:14px;font-size:14px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.answer{min-height:66px;padding:12px 8px;border-radius:14px;background:var(--black);border:1px solid #b8912f66;font-weight:800}
+.answer.correct{background:var(--green2);border-color:var(--gold2);box-shadow:0 0 16px #e2c46877}.answer.wrong{background:var(--red);border-color:#e0776d}
+.answer:disabled{cursor:default}
+.feedback{text-align:center;font-weight:900;margin-top:12px;min-height:24px;color:var(--gold2)}
+.ready{text-align:center;padding:30px 18px}.ready .who{font-size:32px;font-weight:900;color:var(--gold2);margin:8px 0;overflow-wrap:anywhere}
+.result{text-align:center}.trophy{font-size:80px}
+footer{text-align:center;color:#6f6a50;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="logo">ARABIC DUEL<small dir="rtl" lang="ar">تحدّي اللغة العربية</small></div>
+
+<section id="setup">
+ <div class="panel hero"><div class="medal">⚔️</div><h1>Arab tili DUELI</h1><p class="muted">5 soniya ichida javob bering, bo‘lmasa savol raqibga o‘tadi!</p></div>
+ <div class="panel"><h2>O‘yinchilar</h2>
+  <div class="two">
+   <label>🦁 1-o‘yinchi<input id="name1" maxlength="16" value="Ali"></label>
+   <label>🦅 2-o‘yinchi<input id="name2" maxlength="16" value="Vali"></label>
+  </div>
+ </div>
+ <div class="panel"><h2>Daraja</h2>
+  <div class="levels">
+   <button class="level active" data-level="A0">🌱 A0<small id="cA0"></small></button>
+   <button class="level" data-level="A1">🚀 A1<small id="cA1"></small></button>
+   <button class="level" data-level="MIX">🏆 Aralash<small id="cMIX"></small></button>
+  </div>
+  <button id="start" class="btn gold">DUELNI BOSHLASH</button>
+ </div>
+ <div class="panel"><h2>Qoidalar</h2><p class="muted">Har bir duelda 25 ta savol. O‘yinchilar navbat bilan javob beradi, har to‘g‘ri javob 10 ball. 5 soniyada javob berilmasa, o‘sha savol raqibga o‘tadi va unga ham 5 soniya beriladi. Noto‘g‘ri javobda savol o‘tmaydi.</p></div>
+</section>
+
+<section id="game" class="hidden">
+ <div class="scores">
+  <div class="score" id="box0"><span id="gname1"></span><b id="score1">0</b></div>
+  <div class="vs">VS</div>
+  <div class="score" id="box1"><span id="gname2"></span><b id="score2">0</b></div>
+ </div>
+ <div class="meta"><span id="round"></span><span id="tag"></span></div>
+ <div class="bar"><div id="bar"></div></div>
+ <div class="panel ready" id="ready">
+  <div class="muted" id="readyNote"></div><div class="who" id="readyWho"></div>
+  <p class="muted">Telefonni oling. Tugmani bossangiz, savol chiqadi va vaqt boshlanadi.</p>
+  <button id="go" class="btn gold">TAYYORMAN ⏱</button>
+ </div>
+ <div class="panel hidden" id="card">
+  <div class="timer" id="timer"><span id="sec">5</span></div>
+  <div class="q" id="q" dir="rtl" lang="ar"></div>
+  <div class="hint" id="hint"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button id="next" class="btn gold hidden"></button>
+ </div>
+ <button id="quit" class="btn line">Duelni to‘xtatish</button>
+</section>
+
+<section id="results" class="hidden">
+ <div class="panel result">
+  <div class="trophy" id="trophy">🏆</div><h1 id="winner"></h1><p class="muted" id="resultText"></p>
+  <div class="two"><div class="score"><span id="rname1"></span><b id="rscore1"></b></div><div class="score"><span id="rname2"></span><b id="rscore2"></b></div></div>
+  <button id="again" class="btn gold">YANA DUEL</button>
+  <button id="home" class="btn line">Bosh sahifa</button>
+ </div>
+</section>
+<footer>Ta’lim uchun yaratilgan</footer>
+</div>
+<script>
+// Format: level|category, then lines "arabic=uzbek"
+const RAW=`
+#A0|salom
+مَرْحَبًا=Salom
+شُكْرًا=Rahmat
+عَفْوًا=Arzimaydi
+نَعَمْ=Ha
+لَا=Yo‘q
+مِنْ فَضْلِكَ=Iltimos
+مَعَ السَّلَامَةِ=Xayr
+صَبَاحُ الْخَيْرِ=Xayrli tong
+مَسَاءُ الْخَيْرِ=Xayrli kech
+آسِفٌ=Kechirasiz
+#A0|oila
+أَبٌ=Ota
+أُمٌّ=Ona
+أَخٌ=Aka-uka
+أُخْتٌ=Opa-singil
+اِبْنٌ=O‘g‘il
+بِنْتٌ=Qiz
+جَدٌّ=Bobo
+جَدَّةٌ=Buvi
+عَمٌّ=Amaki
+خَالٌ=Tog‘a
+أُسْرَةٌ=Oila
+طِفْلٌ=Bola (go‘dak)
+#A0|buyum
+كِتَابٌ=Kitob
+قَلَمٌ=Qalam
+دَفْتَرٌ=Daftar
+بَابٌ=Eshik
+نَافِذَةٌ=Deraza
+كُرْسِيٌّ=Stul
+مَكْتَبٌ=Ish stoli
+سَرِيرٌ=Karavot
+مِفْتَاحٌ=Kalit
+حَقِيبَةٌ=Sumka
+سَاعَةٌ=Soat
+هَاتِفٌ=Telefon
+سَبُّورَةٌ=Doska
+وَرَقَةٌ=Qog‘oz
+مِصْبَاحٌ=Chiroq
+#A0|joy
+بَيْتٌ=Uy
+مَدْرَسَةٌ=Maktab
+مَسْجِدٌ=Masjid
+سُوقٌ=Bozor
+مُسْتَشْفَى=Kasalxona
+مَطَارٌ=Aeroport
+مَطْعَمٌ=Restoran
+حَدِيقَةٌ=Bog‘
+جَامِعَةٌ=Universitet
+مَكْتَبَةٌ=Kutubxona
+فُنْدُقٌ=Mehmonxona
+مَدِينَةٌ=Shahar
+قَرْيَةٌ=Qishloq
+شَارِعٌ=Ko‘cha
+#A0|ovqat
+مَاءٌ=Suv
+خُبْزٌ=Non
+حَلِيبٌ=Sut
+شَايٌ=Choy
+قَهْوَةٌ=Qahva
+لَحْمٌ=Go‘sht
+سَمَكٌ=Baliq
+أَرُزٌّ=Guruch
+بَيْضٌ=Tuxum
+عَسَلٌ=Asal
+تُفَّاحٌ=Olma
+مَوْزٌ=Banan
+عِنَبٌ=Uzum
+تَمْرٌ=Xurmo
+مِلْحٌ=Tuz
+سُكَّرٌ=Shakar
+#A0|son
+وَاحِدٌ=Bir
+اِثْنَانِ=Ikki
+ثَلَاثَةٌ=Uch
+أَرْبَعَةٌ=To‘rt
+خَمْسَةٌ=Besh
+سِتَّةٌ=Olti
+سَبْعَةٌ=Yetti
+ثَمَانِيَةٌ=Sakkiz
+تِسْعَةٌ=To‘qqiz
+عَشَرَةٌ=O‘n
+#A0|rang
+أَبْيَضُ=Oq
+أَسْوَدُ=Qora
+أَحْمَرُ=Qizil
+أَخْضَرُ=Yashil
+أَزْرَقُ=Ko‘k
+أَصْفَرُ=Sariq
+بُنِّيٌّ=Jigarrang
+وَرْدِيٌّ=Pushti
+#A0|hayvon
+قِطٌّ=Mushuk
+كَلْبٌ=It
+حِصَانٌ=Ot
+بَقَرَةٌ=Sigir
+خَرُوفٌ=Qo‘y
+جَمَلٌ=Tuya
+أَسَدٌ=Sher
+فِيلٌ=Fil
+طَائِرٌ=Qush
+أَرْنَبٌ=Quyon
+دَجَاجَةٌ=Tovuq
+حِمَارٌ=Eshak
+ذِئْبٌ=Bo‘ri
+#A0|tana
+رَأْسٌ=Bosh
+عَيْنٌ=Ko‘z
+أُذُنٌ=Quloq
+أَنْفٌ=Burun
+فَمٌ=Og‘iz
+يَدٌ=Qo‘l
+رِجْلٌ=Oyoq
+سِنٌّ=Tish
+لِسَانٌ=Til
+شَعْرٌ=Soch
+قَلْبٌ=Yurak
+#A0|olmosh
+أَنَا=Men
+أَنْتَ=Sen (erkak)
+أَنْتِ=Sen (ayol)
+هُوَ=U (erkak)
+هِيَ=U (ayol)
+نَحْنُ=Biz
+أَنْتُمْ=Sizlar
+هُمْ=Ular
+#A1|sifat
+كَبِيرٌ=Katta
+صَغِيرٌ=Kichik
+جَدِيدٌ=Yangi
+قَدِيمٌ=Eski
+طَوِيلٌ=Uzun
+قَصِيرٌ=Qisqa
+جَمِيلٌ=Chiroyli
+سَرِيعٌ=Tez
+بَطِيءٌ=Sekin
+بَعِيدٌ=Uzoq
+قَرِيبٌ=Yaqin
+حَارٌّ=Issiq
+بَارِدٌ=Sovuq
+سَهْلٌ=Oson
+صَعْبٌ=Qiyin
+نَظِيفٌ=Toza
+ثَقِيلٌ=Og‘ir
+خَفِيفٌ=Yengil
+#A1|fel
+كَتَبَ=Yozdi
+قَرَأَ=O‘qidi
+ذَهَبَ=Ketdi
+جَاءَ=Keldi
+أَكَلَ=Yedi
+شَرِبَ=Ichdi
+نَامَ=Uxladi
+جَلَسَ=O‘tirdi
+فَتَحَ=Ochdi
+أَغْلَقَ=Yopdi
+خَرَجَ=Chiqdi
+دَخَلَ=Kirdi
+سَمِعَ=Eshitdi
+رَأَى=Ko‘rdi
+قَالَ=Aytdi
+لَعِبَ=O‘ynadi
+فَهِمَ=Tushundi
+سَأَلَ=So‘radi
+#A1|vaqt
+يَوْمٌ=Kun
+لَيْلٌ=Tun
+أُسْبُوعٌ=Hafta
+شَهْرٌ=Oy (kalendar)
+سَنَةٌ=Yil
+اَلْيَوْمَ=Bugun
+غَدًا=Ertaga
+أَمْسِ=Kecha (o‘tgan kun)
+يَوْمُ الْجُمُعَةِ=Juma kuni
+يَوْمُ السَّبْتِ=Shanba kuni
+يَوْمُ الْأَحَدِ=Yakshanba kuni
+يَوْمُ الِاثْنَيْنِ=Dushanba kuni
+#A1|tabiat
+شَمْسٌ=Quyosh
+قَمَرٌ=Oy (osmonda)
+نَجْمٌ=Yulduz
+سَمَاءٌ=Osmon
+أَرْضٌ=Yer
+بَحْرٌ=Dengiz
+نَهْرٌ=Daryo
+جَبَلٌ=Tog‘
+شَجَرَةٌ=Daraxt
+زَهْرَةٌ=Gul
+مَطَرٌ=Yomg‘ir
+ثَلْجٌ=Qor
+رِيحٌ=Shamol
+#A1|gap
+أَنَا طَالِبٌ=Men talabaman
+هَذَا كِتَابٌ=Bu kitob
+هَذِهِ مَدْرَسَةٌ=Bu maktab
+أَيْنَ تَسْكُنُ؟=Qayerda yashaysan?
+كَيْفَ حَالُكَ؟=Ahvoling qanday?
+مَا اسْمُكَ؟=Isming nima?
+كَمْ عُمْرُكَ؟=Yoshing nechada?
+مِنْ أَيْنَ أَنْتَ؟=Qayerdansan?
+أَنَا مِنْ أُوزْبَكِسْتَانَ=Men O‘zbekistondanman
+هِيَ مُعَلِّمَةٌ=U (ayol) o‘qituvchi
+أَذْهَبُ إِلَى الْمَدْرَسَةِ=Maktabga boraman
+أَشْرَبُ الْمَاءَ=Suv ichaman
+آكُلُ الْخُبْزَ=Non yeyman
+أَقْرَأُ الْكِتَابَ=Kitob o‘qiyman
+أَنَا جَائِعٌ=Men ochman
+أَنَا عَطْشَانُ=Men chanqadim
+أَنَا أُحِبُّ أُمِّي=Men onamni yaxshi ko‘raman
+الْبَيْتُ كَبِيرٌ=Uy katta
+الْقَلَمُ عَلَى الْمَكْتَبِ=Qalam stol ustida
+الْقِطُّ تَحْتَ الْكُرْسِيِّ=Mushuk stul tagida
+مَا هَذَا؟=Bu nima?
+مَنْ هَذَا؟=Bu kim?
+كَمِ السَّاعَةُ؟=Soat necha bo‘ldi?
+بِكَمْ هَذَا؟=Bu qancha turadi?
+أَنَا لَا أَفْهَمُ=Men tushunmayapman
+أَتَكَلَّمُ الْعَرَبِيَّةَ=Arabcha gapiraman
+`;
+const bank=[];let lv,cat;
+RAW.trim().split("\n").forEach(l=>{if(l[0]==="#"){[lv,cat]=l.slice(1).split("|")}else{const [q,a]=l.split("=");bank.push({q,a,lv,cat})}});
+const $=id=>document.getElementById(id),TIME=5000,TOTAL=25,ICON=["🦁","🦅"];
+let level="A0",players=[],scores=[0,0],starter=0,round=0,who=0,passed=false,locked=true,list=[],tick=null,end=0;
+let used=new Set();try{used=new Set(JSON.parse(localStorage.getItem("duelUsed")||"[]"))}catch(e){}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const poolFor=l=>bank.filter(x=>l==="MIX"||x.lv===l);
+["A0","A1","MIX"].forEach(l=>$("c"+l).textContent=poolFor(l).length+" ta savol");
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));b.classList.add("active");level=b.dataset.level});
+// Avval ishlatilmagan savollar tanlanadi
+function pick(){
+ const pool=poolFor(level);let fresh=shuffle(pool.filter(x=>!used.has(x.q)));
+ if(fresh.length<TOTAL){pool.forEach(x=>used.delete(x.q));fresh=fresh.concat(shuffle(pool.filter(x=>!fresh.includes(x))))}
+ const out=fresh.slice(0,TOTAL);out.forEach(x=>used.add(x.q));
+ try{localStorage.setItem("duelUsed",JSON.stringify([...used]))}catch(e){}
+ return out;
+}
+function show(id){["setup","game","results"].forEach(s=>$(s).classList.toggle("hidden",s!==id));scrollTo(0,0)}
+function stop(){clearInterval(tick);tick=null}
+function scoreUI(){$("score1").textContent=scores[0];$("score2").textContent=scores[1];[0,1].forEach(i=>$("box"+i).classList.toggle("on",i===who))}
+function startGame(){
+ stop();players=[$("name1").value.trim()||"Ali",$("name2").value.trim()||"Vali"];scores=[0,0];round=0;starter=Math.floor(Math.random()*2);list=pick();
+ $("gname1").textContent=ICON[0]+" "+players[0];$("gname2").textContent=ICON[1]+" "+players[1];show("game");newRound();
+}
+function newRound(){passed=false;who=(starter+round)%2;$("round").textContent="Savol "+(round+1)+" / "+TOTAL;$("tag").textContent=level==="MIX"?"Aralash":level;$("bar").style.width=round/TOTAL*100+"%";ready("Navbat")}
+function ready(note){
+ locked=true;stop();scoreUI();$("readyNote").textContent=note;$("readyWho").textContent=ICON[who]+" "+players[who];
+ $("card").classList.add("hidden");$("ready").classList.remove("hidden");
+}
+function ask(){
+ const item=list[round];locked=false;
+ $("ready").classList.add("hidden");$("card").classList.remove("hidden");$("next").classList.add("hidden");$("feedback").textContent="";
+ $("q").textContent=item.q;$("hint").textContent=item.cat==="gap"?"Gapning tarjimasini toping":"Tarjimasini toping";
+ const others=shuffle(bank.filter(x=>x.cat===item.cat&&x.a!==item.a)).slice(0,3).map(x=>x.a);
+ $("answers").innerHTML="";
+ shuffle([item.a,...others]).forEach(text=>{const b=document.createElement("button");b.className="answer";b.textContent=text;b.onclick=()=>choose(b);$("answers").appendChild(b)});
+ end=Date.now()+TIME;stop();tick=setInterval(update,50);update();
+}
+function update(){
+ const left=Math.max(0,end-Date.now());
+ $("sec").textContent=Math.ceil(left/1000);$("timer").style.setProperty("--p",left/TIME*100+"%");$("timer").classList.toggle("low",left<=2000);
+ if(left<=0&&!locked)timeout();
+}
+function timeout(){
+ locked=true;stop();
+ if(!passed){passed=true;const late=players[who];who=1-who;ready("⏰ "+late+" ulgurmadi! Savol sizga o‘tdi")}
+ else{reveal(null);$("feedback").textContent="⏰ Vaqt tugadi. To‘g‘ri javob: "+list[round].a}
+}
+function reveal(chosen){
+ [...$("answers").children].forEach(b=>{b.disabled=true;if(b.textContent===list[round].a)b.classList.add("correct");else if(b===chosen)b.classList.add("wrong")});
+ $("next").textContent=round===TOTAL-1?"Natijalarni ko‘rish 🏆":"Keyingi savol ➜";$("next").classList.remove("hidden");
+}
+function choose(b){
+ if(locked)return;if(Date.now()>=end){timeout();return}
+ locked=true;stop();const ok=b.textContent===list[round].a;
+ if(ok)scores[who]+=10;
+ reveal(b);scoreUI();$("feedback").textContent=ok?"✨ Barakalla! +10 ball":"To‘g‘ri javob: "+list[round].a;
+}
+function finish(){
+ stop();show("results");$("rname1").textContent=players[0];$("rname2").textContent=players[1];$("rscore1").textContent=scores[0];$("rscore2").textContent=scores[1];
+ const tie=scores[0]===scores[1];
+ $("trophy").textContent=tie?"🤝":"🏆";$("winner").textContent=tie?"DURRANG!":players[scores[0]>scores[1]?0:1]+" G‘OLIB!";
+ $("resultText").textContent=tie?"Ajoyib bellashuv!":"Tabriklaymiz! Ajoyib bilim va tezlik!";
+}
+$("start").onclick=startGame;$("again").onclick=startGame;$("go").onclick=ask;
+$("next").onclick=()=>{round++;round>=TOTAL?finish():newRound()};
+$("home").onclick=()=>show("setup");
+$("quit").onclick=()=>{stop();locked=true;show("setup")};
+</script>
+</body>
+</html>
